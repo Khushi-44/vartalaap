@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {Send, Smile} from "lucide-react";
-import EmojiPicker from "emoji-picker-React";
+import EmojiPicker from "emoji-picker-react";
 import {useChatStore} from "../store/useChatStore";
 import { useAuthStore } from "../store/useAuthStore";
 
