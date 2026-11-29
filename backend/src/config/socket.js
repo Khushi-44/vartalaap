@@ -15,7 +15,7 @@ const io = new Server(server, {
 const userSocketMap = {};
 
 export function getReceiverSocketId(userId){
-    return userSocketMao[userId];
+    return userSocketMap[userId];
 }
 
 io.on("connection", (socket) => {
