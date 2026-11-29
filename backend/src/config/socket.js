@@ -26,6 +26,13 @@ io.on("connection", (socket) => {
 
     io.emit("getOnlineUsers", Object.keys(userSocketMap));
 
+    socket.on("typing", ({ receiverId }) => {
+        const receiverSocketId = getReceiverSocketId(receiverId);
+        if(receiverSocketId) {
+            io.to(receiverSocketId).emit("typing", { senderId: userId});
+        }
+    });
+
     socket.on("disconnect", ()=>{
         console.log("A user disconnected:", socket.id);
         delete userSocketMap[userId];

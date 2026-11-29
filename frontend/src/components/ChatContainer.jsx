@@ -11,13 +11,19 @@ const ChatContainer = () =>{
         isMessagesLoading,
         selectedUser,
         setSelectedUser,
+        subscribeToMessages,
+        unsubscribeFromMessages,
+        isTyping,
     } = useChatStore();
-    const {authUser} = useAuthStore();
+    const {authUser, onlineUsers} = useAuthStore();
     const messageEndRef = useRef(null);
 
     useEffect(() => {
         getMessages(selectedUser._id);
-    }, [selectedUser._id, getMessages]);
+        subscribeToMessages();
+
+        return() => unsubscribeFromMessages();
+    }, [selectedUser._id, getMessages, subscribeToMessages, unsubscribeFromMessages]);
 
     useEffect(() =>{
         messageEndRef.current?.scrollIntoView();
@@ -36,7 +42,16 @@ const ChatContainer = () =>{
                         <div className="flex size-10 items-center justify-center rounded-full bg-[#eaa96c] font-semibold text-[#2a1c12]">
                             {selectedUser.fullName.charAt(0).toUpperCase()}
                         </div>
+                        <div>
                         <p className="font-semibold text-[#3a2a1e]">{selectedUser.fullName}</p>
+                        <p className="text-xs text-[#8a6b52]">
+                            {isTyping
+                            ? "typing..."
+                            : onlineUsers.includes(selectedUser._id) 
+                            ? "Online" 
+                            : "Offline"}
+                        </p>
+                        </div>
                     </div>
                     <button
                     onClick={() => setSelectedUser(null)}
@@ -51,7 +66,7 @@ const ChatContainer = () =>{
                         <div className="flex h-full items-center justify-center">
                             <Loader2 className="size-6 animate-spin text-[#c4664f]" />
                 </div>
-                    ) : messageEndRef.length ===0 ? (
+                    ) : messages.length === 0 ? (
                         <p className="pt-10 text-center text-[#8a6b52]">
                             No messages yet. Say hello!
                         </p>

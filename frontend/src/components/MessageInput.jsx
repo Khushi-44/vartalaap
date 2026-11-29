@@ -1,10 +1,18 @@
 import {useState} from "react";
 import {Send} from "lucide-react";
 import {useChatStore} from "../store/useChatStore";
+import { useAuthStore } from "../store/useAuthStore";
+
 
 const MessageInput = () => {
     const [text, setText] = useState("");
-    const {sendMessage} = useChatStore();
+    const {sendMessage, selectedUser} = useChatStore();
+    const {socket} = useAuthStore();
+
+    const handleChange = (e) => {
+        setText(e.target.value);
+        socket?.emit("typing", {receiverId: selectedUser._id});
+    };
 
     const handleSendMessage = async (e) => {
         e.preventDefault();
@@ -24,7 +32,7 @@ const MessageInput = () => {
             className="flex-1 rounded-lg border-[1.5px] border-[#1f1610] bg-[#fffdf6] px-4 py-2 text-[#3a2a1e] outline-none focus:ring-2 focus:ring-[#eaa96c]"
             placeholder="Type a message..."
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={handleChange}
             />
             <button
             type="submit"
