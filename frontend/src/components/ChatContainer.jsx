@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import {Loader2, X} from "lucide-react";
+import {Loader2, X, Trash2} from "lucide-react";
 import {useChatStore} from "../store/useChatStore";
 import { useAuthStore } from "../store/useAuthStore";
 import MessageInput from "./MessageInput";
@@ -14,6 +14,7 @@ const ChatContainer = () =>{
         subscribeToMessages,
         unsubscribeFromMessages,
         isTyping,
+        deleteMessage,
     } = useChatStore();
     const {authUser, onlineUsers} = useAuthStore();
     const messageEndRef = useRef(null);
@@ -76,8 +77,16 @@ const ChatContainer = () =>{
                             return (
                                 <div
                                 key={message._id}
-                                className={`flex ${isMine ? "justify-end" : "justify-start"}`}
+                                className={`group flex items-center ${isMine ? "justify-end" : "justify-start"}`}
                                 >
+                                    {isMine && (
+                                        <button
+                                        onClick = {() => deleteMessage(message._id)}
+                                        className="text-[#8a6b52] hover:text-[#c4664f]"
+                                        >
+                                            <Trash2 size={16} />
+                                        </button>
+                                    )}
                                     <div
                                     className={`max-w-[75%] rounded-2xl px-4 py-2 ${
                                         isMine

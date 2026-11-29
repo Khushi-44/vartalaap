@@ -52,6 +52,16 @@ export const useChatStore = create((set, get) => ({
         }
     },
 
+    deleteMessage: async (messageId) => {
+        try{
+            await axiosInstance.delete(`/messages/${messageId}`);
+            set({ messages: get().messages.filter((m) => m._id !== messageId) });
+        }
+        catch(error){
+            toast.error(error.response?.data?.message || error.message);
+        }
+    },
+
     subscribeToMessages: () => {
         const {selectedUser} = get();
         const socket = useAuthStore.getState().socket;
@@ -71,6 +81,10 @@ export const useChatStore = create((set, get) => ({
             clearTimeout(typingTimeout);
             typingTimeout = setTimeout(() => set({ isTyping: false}), 2000);
         });
+
+        socket.on("messageDeleted", (messageId) => {
+            set({ messages: get().messages.filter((m) => m._id !== messageId) });
+        });
     },
 
     unsubscribeFromMessages: () => {
@@ -78,6 +92,7 @@ export const useChatStore = create((set, get) => ({
         if(socket){
           socket.off("newMessage");
           socket.off("typing");
+          socket.off("messageDeleted");
     }
     clearTimeout(typingTimeout);
     set({ isTyping: false});
