@@ -2,10 +2,14 @@ import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import {useChatStore} from "../store/useChatStore";
 import ChatContainer from "../components/ChatContainer";
+import {useEffect} from "react";
 
 const HomePage = () => {
-  const {selectedUser} = useChatStore();
+  const {selectedUser, setSelectedUser} = useChatStore();
 
+  useEffect(() => {
+    return () => setSelectedUser(null);
+  }, [setSelectedUser]);
 
 
   return (

@@ -8,21 +8,25 @@ const server = http.createServer(app);
 const io = new Server(server, {
     cors: {
         origin: ["http://localhost:5173"],
-        ceredentials: true,
+        credentials: true,
     },
 });
 
 const userSocketMap = {};
 
 export function getReceiverSocketId(userId){
-    return userSocketMap[userId];
+    const sockets = userSocketMap[userId];
+    return sockets && sockets.size>0 ? [...sockets] : undefined;
 }
 
 io.on("connection", (socket) => {
     console.log("A user connected:", socket.id);
 
     const userId = socket.handshake.query.userId;
-    if(userId) userSocketMap[userId] = socket.id;
+    if(userId){
+        if(!userSocketMap[userId]) userSocketMap[userId] = new Set();
+        userSocketMap[userId].add(socket.id);
+    }
 
     io.emit("getOnlineUsers", Object.keys(userSocketMap));
 
@@ -35,7 +39,15 @@ io.on("connection", (socket) => {
 
     socket.on("disconnect", ()=>{
         console.log("A user disconnected:", socket.id);
-        delete userSocketMap[userId];
+
+        if(userId && userSocketMap[userId]) {
+            userSocketMap[userId].delete(socket.id);
+            if(userSocketMap[userId].size===0){
+              delete userSocketMap[userId];
+            }
+        }
+
+
         io.emit("getOnlineUsers", Object.keys(userSocketMap));
     });
 });

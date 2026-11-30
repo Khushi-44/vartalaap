@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {Send, Smile} from "lucide-react";
 import EmojiPicker from "emoji-picker-react";
 import {useChatStore} from "../store/useChatStore";
@@ -10,6 +10,18 @@ const MessageInput = () => {
     const [showEmoji, setShowEmoji] = useState(false);
     const {sendMessage, selectedUser} = useChatStore();
     const {socket} = useAuthStore();
+    const emojiRef = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if(emojiRef.current && !emojiRef.current.contains(e.target)) {
+                setShowEmoji(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return() => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
 
     const handleChange = (e) => {
         setText(e.target.value);
@@ -18,6 +30,7 @@ const MessageInput = () => {
 
     const handleEmojiClick = (emojiData) => {
         setText((prev) => prev + emojiData.emoji);
+        setShowEmoji(false);
     };
 
     const handleSendMessage = async (e) => {
@@ -34,8 +47,9 @@ const MessageInput = () => {
         onSubmit = {handleSendMessage}
         className = "relative flex items-center gap-2 border-t border-[#f1e2b8] p-3"
         >
+        <div ref={emojiRef} className="relative">
             {showEmoji && (
-                <div className="absolute bottom-16 left-3 z-10">
+                <div className="absolute bottom-12 left-0 z-10">
                     <EmojiPicker onEmojiClick = {handleEmojiClick} width={300} height={300} />
                 </div>
             )}
@@ -47,6 +61,7 @@ const MessageInput = () => {
             >
                 <Smile size={22} />
             </button>
+            </div>
             
             <input 
             type="text"

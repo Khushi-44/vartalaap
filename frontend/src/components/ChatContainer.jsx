@@ -94,7 +94,7 @@ const ChatContainer = () =>{
                                         : "rounded-bl-sm border border-[#f1e2b8] bg-white text-[#3a2a1e]"
                                     }`}
                                     >
-                                        <p>{message.text}</p>
+                                        <p className ="break-words">{message.text}</p>
                                         <p className="mt-1 text-xs opacity-60">
                                             {formatTime(message.createdAt)}
                                         </p>
