@@ -65,7 +65,7 @@ const MessageInput = () => {
             
             <input 
             type="text"
-            className="flex-1 rounded-lg border-[1.5px] border-[#1f1610] bg-[#fffdf6] px-4 py-2 text-[#3a2a1e] outline-none focus:ring-2 focus:ring-[#eaa96c]"
+            className="min-w-0 flex-1 rounded-lg border-[1.5px] border-[#1f1610] bg-[#fffdf6] px-4 py-2 text-[#3a2a1e] outline-none focus:ring-2 focus:ring-[#eaa96c]"
             placeholder="Type a message..."
             value={text}
             onChange={handleChange}

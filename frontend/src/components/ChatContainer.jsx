@@ -82,7 +82,7 @@ const ChatContainer = () =>{
                                     {isMine && (
                                         <button
                                         onClick = {() => deleteMessage(message._id)}
-                                        className="text-[#8a6b52] hover:text-[#c4664f]"
+                                        className="text-[#8a6b52] hover:text-[#c4664f] lg:opacity-0 lg:group-hover:opacity-100"
                                         >
                                             <Trash2 size={16} />
                                         </button>

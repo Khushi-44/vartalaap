@@ -17,22 +17,22 @@ const Sidebar  = ()=> {
 
     if(isUsersLoading){
         return(
-            <aside className="flex w-20 items-center justify-center border-r border-[#f1e2b8] bg-[#fff6dc] lg:w-64">
+            <aside className="flex w-full items-center justify-center border-r border-[#f1e2b8] bg-[#fff6dc] lg:w-64">
                 <Loader2 className="size-6 animate-spin text-[#c4664f]" />
             </aside>
         );
     }
 
     return(
-        <aside className="flex w-20 flex-col border-r border-[#f1e2b8] bg-[#fff6dc] lg:w-64">
+        <aside className={`${selectedUser ? "hidden lg:flex" : "flex"} w-full flex-col border-r border-[#f1e2b8] bg-[#fff6dc] lg:w-64`}>
             <div className="border-b border-[#f1e2b8] p-4">
-                <p className="hidden font-semibold text-[#3a2a1e] lg:block">Contacts</p>
+                <p className="font-semibold text-[#3a2a1e]">Contacts</p>
                 <input
                 type="text"
                 placeholder="Search users"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="mt-3 hidden w-full rounded-lg border-[1.5px] border-[#1f1610] bg-[#fffdf6] px-3 py-1.5 text-sm text-[#3a2a1e] outline-none focus:ring-2 focus:ring-[#eaa96c] lg:block"
+                className="mt-3 w-full rounded-lg border-[1.5px] border-[#1f1610] bg-[#fffdf6] px-3 py-1.5 text-sm text-[#3a2a1e] outline-none focus:ring-2 focus:ring-[#eaa96c]"
                 />
             </div>
 
@@ -52,7 +52,7 @@ const Sidebar  = ()=> {
                             )}
                             </div>
 
-                            <div className="hidden min-w-0 lg:block">
+                            <div className="min-w-0">
                                 <p className="truncate text-[#3a2a1e]">{user.fullName}</p>
                                 <p className="text-xs text-[#8a6b52]">
                                     {onlineUsers.includes(user._id) ? "Online" : "Offline"}
@@ -63,7 +63,7 @@ const Sidebar  = ()=> {
                     </button>
                 ))}
                 {filteredUsers.length===0 && (
-                    <p className="hidden p-2 text-sm text-[#8a6b52] lg:block">No users found</p>
+                    <p className="p-2 text-sm text-[#8a6b52]">No users found</p>
                 )}
             </div>
         </aside>
