@@ -19,14 +19,14 @@ function App() {
 
   if(isCheckingAuth && !authUser){
     return (
-      <div className= "flex items-center justify-center h-screen bg-gray-900">
-        <Loader className= "size-10 animate-spin text-pink-400" />
+      <div className= "flex h-dvh items-center justify-center bg-[#fcd77f]">
+        <Loader className= "size-10 animate-spin text-[#c4664f]" />
       </div>
     );
   }
 
   return (
-    <div className = "min-h-screen bg-gray-900">
+    <div className = "min-h-dvh bg-[#fcd77f]">
       <Routes>
         <Route path = "/" element = {authUser ? <HomePage/> : <Navigate to="/login" />} />
         <Route path = "/signup" element = {!authUser ? <SignupPage /> : <Navigate to="/" />} />
